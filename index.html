@@ -28,6 +28,14 @@ input,select,textarea{font:inherit}
 #visionneuse{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
 #visionneuse::backdrop{background:rgba(0,0,0,.88)}
 #visionneuse img{max-width:94vw;max-height:84vh;display:block;border-radius:4px}
+.carrousel .diapo{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.carrousel .diapo.active{opacity:1}
+.carrousel figcaption{position:absolute;left:16px;top:16px;background:rgba(14,14,14,.78);color:#F2F0EB;font:600 14px Montserrat,sans-serif;padding:8px 14px;border-radius:4px;border:1px solid #5A5040}
+.carrousel .points button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.carrousel .points button::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.carrousel .points button[aria-current="true"]::after{background:#D4AF5A;width:26px;margin-left:-13px;border-radius:5px}
+@media (max-width: 700px){.carrousel{height:380px!important}header nav{display:none!important}header a[href="#accueil"] span{display:none}}
+@media (prefers-reduced-motion: reduce){.carrousel .diapo{transition:none}}
 </style>
 <style>html{scroll-behavior:smooth}section{scroll-margin-top:80px}</style>
 </head>
@@ -69,7 +77,20 @@ input,select,textarea{font:inherit}
 </ul>
 </div>
 <div style="position: relative">
-<img src="images/realisations/interieur-fini-parquet-chene.jpg" alt="Pièce de vie rénovée par ALCEMBATI avec parquet en chêne et porte vitrée à cadre acier" style="width: 100%; height: 560px; object-fit: cover; border-radius: 6px; display: block">
+<div class="carrousel" aria-roledescription="carrousel" aria-label="Nos réalisations" style="position: relative; height: 560px; border-radius: 6px; overflow: hidden; background: #1C1A16">
+<figure class="diapo active" style="margin:0"><img src="images/realisations/interieur-fini-parquet-chene.jpg" alt="Pièce de vie rénovée avec parquet en chêne et porte vitrée à cadre acier" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption>Rénovation intérieure</figcaption></figure>
+<figure class="diapo" style="margin:0"><img src="images/realisations/parquet-chevrons-profil-laiton.jpg" alt="Parquet en chevrons avec profil laiton" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption>Parquet en chevrons</figcaption></figure>
+<figure class="diapo" style="margin:0"><img src="images/realisations/maison-unifamiliale-echafaudage.jpg" alt="Maison unifamiliale en construction sous échafaudage" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption>Maison unifamiliale</figcaption></figure>
+<figure class="diapo" style="margin:0"><img src="images/realisations/carrelage-grand-format-effet-marbre.jpg" alt="Carrelage grand format effet marbre" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption>Carrelage grand format</figcaption></figure>
+<figure class="diapo" style="margin:0"><img src="images/realisations/charpente-fermettes-vue-aerienne.jpg" alt="Charpente en fermettes vue du dessus" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption>Charpente</figcaption></figure>
+<div class="points" style="position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 4px">
+<button type="button" aria-label="Photo 1 : Rénovation intérieure" aria-current="true"></button>
+<button type="button" aria-label="Photo 2 : Parquet en chevrons"></button>
+<button type="button" aria-label="Photo 3 : Maison unifamiliale"></button>
+<button type="button" aria-label="Photo 4 : Carrelage grand format"></button>
+<button type="button" aria-label="Photo 5 : Charpente"></button>
+</div>
+</div>
 </div>
 </section>
 
@@ -280,6 +301,18 @@ input,select,textarea{font:inherit}
     var corps='Nom : '+v('nom')+'\nTéléphone : '+v('telephone')+'\nE-mail : '+v('email')+'\nType de travaux : '+v('travaux')+'\n\n'+v('message');
     window.location.href='mailto:alcembati@hotmail.com?subject='+encodeURIComponent('Demande de devis – '+v('nom'))+'&body='+encodeURIComponent(corps);
   });}
+})();
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.carrousel'); if(!c) return;
+  var s=c.querySelectorAll('.diapo'), b=c.querySelectorAll('.points button'), i=0, t;
+  function go(n){s[i].classList.remove('active');b[i].removeAttribute('aria-current');i=(n+s.length)%s.length;s[i].classList.add('active');b[i].setAttribute('aria-current','true');}
+  function start(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();t=setInterval(function(){go(i+1)},4500);}
+  function stop(){clearInterval(t);}
+  b.forEach(function(x,k){x.addEventListener('click',function(){go(k);start();});});
+  c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',start);
+  start();
 })();
 </script>
 </body>
